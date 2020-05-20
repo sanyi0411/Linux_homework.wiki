@@ -14,10 +14,10 @@ This linux script clones a specific C++ repo from Github, builds the project, up
 ## How to use
 
 1. Clone or download this repo
-2. If you don't have the target repo cloned to your machine
+2. If you don't have the target repo cloned to your machine:
   * Place the build.sh and config.json files into an empty folder
   * The script will clone the target repo (and the repo needed for uploading the results) in this folder
-3. If you already clone the target repo
+3. If you already cloned the target repo:
   * Place the build.sh and config.json files next to your target repo (not inside!)
 4. Make sure your Github username and password are configured otherwise the script will stop until you enter them at every run
 
