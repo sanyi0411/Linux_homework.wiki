@@ -4,7 +4,7 @@ This linux script clones a specific C++ repo from Github, builds the project, up
 
 ## Prerequisites
 
-- A version of Linux install onto a machine or in VirtualBox
+- A version of Linux installed onto a machine or in VirtualBox
 - Bash (shell)
 - jq (json parser) and ssmtp (mailing)
 - A github account
@@ -14,12 +14,12 @@ This linux script clones a specific C++ repo from Github, builds the project, up
 ## How to use
 
 1. Clone or download this repo
-2.1 If you don't have the target repo cloned to your machine
+2. If you don't have the target repo cloned to your machine
   * Place the build.sh and config.json files into an empty folder
   * The script will clone the target repo (and the repo needed for uploading the results) in this folder
-2.2 If you already clone the target repo
+3. If you already clone the target repo
   * Place the build.sh and config.json files next to your target repo (not inside!)
-3. Make sure your Github username and password are configured otherwise the script will stop until you enter them at every run
+4. Make sure your Github username and password are configured otherwise the script will stop until you enter them at every run
 
 ### How to configure
 
@@ -46,18 +46,18 @@ sudo apt install cron
 crontab -e
 ```
 
-In the opening file you can specify how often you want to run the script
+- In the opening file you can specify how often you want to run the script
 
-This will run the script at every hour:
+- This will run the script at every hour:
 ```
 0 * * * * ~/build.sh
 ```
 
-This will run the script at every midnight:
+- This will run the script at every midnight:
 ```
 0 0 * * * ~/build.sh
 ```
-Running the builds at every midnight is favoured because at that time usually no one is in the office and the company servers have sufficient resources
+- Running the builds at every midnight is favoured because at that time usually no one is in the office and the company servers have sufficient resources
 
 ## FAQ
 
@@ -71,3 +71,7 @@ sudo apt install jq
 sudo apt install ssmtp
 ```
 
+### Where does it upload the results
+- The place of this is hard coded into the script file, and cannot be altered from the config.json
+- This is to make sure that nobody messes up the upload path and also this path ideally should not change once configured
+- The place of this html is now in my repo so you will need "Collaborator access" if you want to upload your result here. Just message me if you want to, or alternatively you can give alter the script.
